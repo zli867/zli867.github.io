@@ -93,6 +93,7 @@ html_text = ""
 for i in range(0, len(search_order)):
     cur_path = sub_paths[search_order[i]]
     folder_number = sub_folders[search_order[i]]
+    print(cur_path)
     cite_name, image_name, pdf_name = get_filenames(cur_path)
     html_text += generate_html_text(cite_name, image_name, pdf_name, folder_number)
 
