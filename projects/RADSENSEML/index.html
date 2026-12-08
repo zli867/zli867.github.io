@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Looking Upwind</title>
+  <meta name="description" content="Looking Upwind: Advection-Guided Machine Learning for Hourly Air Quality Forecasts. 2025 forecast videos." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <h1>Looking Upwind: Advection-Guided Machine Learning for Hourly Air Quality Forecasts</h1>
+
+    <div class="picker" aria-label="Choose a forecast cycle">
+      <div class="date-nav">
+        <button class="step" type="button" id="prev-day" aria-label="Previous day">‹</button>
+        <input type="date" id="date" min="2025-01-01" max="2025-12-31" value="2025-08-01" aria-label="Forecast date" />
+        <button class="step" type="button" id="next-day" aria-label="Next day">›</button>
+      </div>
+      <div class="toggle" role="group" aria-label="Forecast cycle">
+        <button class="cycle" type="button" data-cycle="06" aria-pressed="false">06Z</button>
+        <button class="cycle" type="button" data-cycle="12" aria-pressed="true">12Z</button>
+      </div>
+    </div>
+
+    <figure>
+      <div class="figure-top">
+        <button class="play" type="button" id="play" aria-label="Pause">❚❚</button>
+        <span class="lead-label" id="lead-label">Lead 01 h</span>
+        <div class="view-btns">
+          <button class="view-btn" type="button" id="fit" aria-pressed="true" title="Shrink the figure so all of it fits in the window">Fit to window</button>
+          <button class="view-btn" type="button" id="fullscreen" title="Full screen (F)">⛶ Full screen</button>
+        </div>
+      </div>
+      <div class="figure-video">
+        <video id="video" muted loop playsinline autoplay preload="auto"></video>
+        <div class="missing" id="missing" hidden>No video for this cycle yet.</div>
+      </div>
+      <div class="scrub">
+        <input type="range" id="lead" min="1" max="24" step="1" value="1" aria-label="Forecast lead (hours)" />
+        <div class="ticks" aria-hidden="true"><span style="--p:0.0000">1 h</span><span style="--p:0.2174">6 h</span><span style="--p:0.4783">12 h</span><span style="--p:0.7391">18 h</span><span style="--p:1.0000">24 h</span></div>
+      </div>
+    </figure>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
